@@ -131,6 +131,9 @@ matches["result_margin"].fillna(0,inplace=True)
 matches["target_runs"] .fillna(0,inplace=True)
 matches["target_overs"].fillna(0,inplace=True)
 
+# index=False prevents pandas from adding an unwanted auto-numbered column
+deliveries.to_csv("clean_deliveries.csv", index=False)
+matches.to_csv("clean_matches.csv",  index=False)
 #Analyzing 
 
 conn = sq.connect("ipl.db")
