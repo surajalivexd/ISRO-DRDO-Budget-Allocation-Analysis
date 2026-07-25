@@ -131,9 +131,6 @@ matches["result_margin"].fillna(0,inplace=True)
 matches["target_runs"] .fillna(0,inplace=True)
 matches["target_overs"].fillna(0,inplace=True)
 
-# index=False prevents pandas from adding an unwanted auto-numbered column
-deliveries.to_csv("clean_deliveries.csv", index=False)
-matches.to_csv("clean_matches.csv",  index=False)
 #Analyzing 
 
 conn = sq.connect("ipl.db")
@@ -260,4 +257,17 @@ LIMIT 10;
 best_team_of_all_time = pd.read_sql_query(query7, conn) 
 print("\n--- Best Team of All Time (by Wins%) ---")
 print(best_team_of_all_time)
+# Highest Individual Score
+query8="""
+select batter,
+       MAX(batsman_runs) AS highest_score
+FROM deliveries
+GROUP BY batter
+ORDER BY highest_score DESC
+LIMIT 1;
+"""
+highest_individual_score = pd.read_sql_query(query8, conn)
+print("\n--- Highest Individual Score ---")
+print(highest_individual_score)
+
 conn.close()
