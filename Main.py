@@ -6,7 +6,6 @@ import seaborn as sns
 import kagglehub as kh
 import os
 
-# Download dataset and get the path
 dataset_path = kh.dataset_download("patrickb1912/ipl-complete-dataset-20082020")
 
 deliveries = pd.read_csv(os.path.join(dataset_path, "deliveries.csv"))
