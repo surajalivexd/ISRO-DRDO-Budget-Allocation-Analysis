@@ -6,6 +6,7 @@ import seaborn as sns
 import kagglehub as kh
 import os
 
+
 dataset_path = kh.dataset_download("patrickb1912/ipl-complete-dataset-20082020")
 
 deliveries = pd.read_csv(os.path.join(dataset_path, "deliveries.csv"))
@@ -256,21 +257,4 @@ LIMIT 10;
 best_team_of_all_time = pd.read_sql_query(query7, conn) 
 print("\n--- Best Team of All Time (by Wins%) ---")
 print(best_team_of_all_time)
-<<<<<<< HEAD
-# Highest Individual Score
-query8="""
-select batter,
-       MAX(batsman_runs) AS highest_score
-FROM deliveries
-GROUP BY batter
-ORDER BY highest_score DESC
-LIMIT 1;
-"""
-highest_individual_score = pd.read_sql_query(query8, conn)
-print("\n--- Highest Individual Score ---")
-print(highest_individual_score)
-
 conn.close()
-=======
-conn.close()
->>>>>>> 61f3fba49c6ab1c58bba3ec7382276e6cd8a11a9
